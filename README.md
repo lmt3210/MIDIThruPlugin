@@ -1,4 +1,5 @@
 ![Icon](https://www.larrymtaylor.com/images/plugin-128.png)  
+
 # MIDIThru
 
 ## Description
@@ -8,6 +9,8 @@ System messages (Sysem Exclusive, Sequencer Start, Sequencer Stop, etc.)
 are not passed through. A simple red dot indicates the presence of data.
 
 ## Dependencies
+
+**MIDIThru must be compiled with Xcode version 16.x or earlier.** Compiling with Xcode version 26.x will force Liquid Glass "compatibility" and will make the UI difficult to read when running on macOS Tahoe.
 
 MIDIThru requires Apple's CoreAudioSDK version 1.1. It can be
 downloaded [here](https://github.com/nerrons/CoreAudioSDK).
@@ -42,7 +45,7 @@ and, 2) indents are four spaces.
 The code in this repository is licensed under the MIT license unless
 otherwise noted within specific files.
 
-Copyright © 2020-2025 Larry M. Taylor <software@larrymtaylor.com>
+Copyright &copy; 2020-2026 Larry M. Taylor <software@larrymtaylor.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
