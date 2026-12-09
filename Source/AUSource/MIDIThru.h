@@ -1,12 +1,12 @@
 // 
 // MIDIThru.h 
 //
-// Copyright (c) 2020-2025 Larry M. Taylor
+// Copyright (c) 2020-2026 Larry M. Taylor
 //
 // This software is provided 'as-is', without any express or implied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software. Permission is granted to anyone to
-// use this software for any purpose, including commercial applications, and to
+// use this software for any purpose, including commercial applications, and
 // to alter it and redistribute it freely, subject to 
 // the following restrictions:
 //
@@ -23,29 +23,31 @@
 #ifndef __MIDIThru_h__
 #define __MIDIThru_h__
 
+#include "AUBase.h"
+#include "AUInstrumentBase.h"
 #include <CoreMIDI/CoreMIDI.h>
-#include "AUMIDIEffectBase.h"
-#include "LockFreeFIFO.h"
+// LMT #include "LockFreeFIFO.h"
 #include <os/log.h>
+
+#include "Shared.h"
 
 #define LT_NO_COCOA
 #include "LTLog.h"
 
-#define kMIDIThruVersion 0x010003
+#define kMIDIThruVersion 0x010004
 
 #define kMIDIPacketListSize 2048
 
-// Custom properties IDs must be 64000 or greater
-// See AudioUnit/AudioUnitProperties.h for a list of
-// Apple-defined standard properties
-#define kAudioUnitCustomPropertyUICB 64056
-
-class MIDIThru : public AUMIDIEffectBase
+class MIDIThru : public AUMonotimbralInstrumentBase
 {
 public:
     MIDIThru(AudioUnit component);
     virtual ~MIDIThru();
+    virtual OSStatus Initialize();
+    virtual void Cleanup();
 
+    virtual AUElement *CreateElement(AudioUnitScope scope,
+                                     AudioUnitElement element);
     virtual OSStatus GetPropertyInfo(AudioUnitPropertyID inID,
                                      AudioUnitScope inScope,
                                      AudioUnitElement inElement,

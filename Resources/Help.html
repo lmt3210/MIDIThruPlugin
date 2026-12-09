@@ -15,18 +15,15 @@ h1 { font-size: 14px; line-height: 1; color: #ffffff; }
 		<div>
             <br /><br />
             <h1>Welcome</h1>
-            MIDIThru is a simple MIDI processor audio unit that will pass
+            MIDIThru is a music device audio unit that will pass
             through all MIDI traffic except system messages (system exclusive,
             sequencer start, MIDI clock, active sensing, etc.) unchanged.
+            Incoming MIDI data is shown in a simple monitor window.
             <br /><br />
             <h1>Usage</h1>
-            Insert MIDIThru into a DAW MIDI track or instrument track.
-            A red indicator will flash to indicate activity when MIDI data
-            is received.
-            <br /><br />
-            Not all DAWs support MIDI effect plugins (including
-            Ableton Live). Consequently, MIDIThru will not appear in the
-            DAW's list of available plugins.
+            Insert MIDIThru into a DAW instrument track.
+            The monitor window will be updated to indicate activity when 
+            MIDI data is received.
             <br /><br />
             <h1>Support</h1>
             For comments, feature requests, or bug reports, send email
@@ -34,6 +31,8 @@ h1 { font-size: 14px; line-height: 1; color: #ffffff; }
             software@larrymtaylor.com</a>.
             <br /><br />
             <h1>Version History</h1>
+            1.0.4 (12/09/2026) Replaced the red traffic indicator with simple monitoring; changed the audio unit type from MIDI Effect to Music Device to allow use in Ableton Live and other DAWs that do not support MIDI effects.
+            <br /><br />
             1.0.3 (09/11/2025) Deleted GUI close button.
             <br /><br />
             1.0.2 (09/05/2025) Initial release.

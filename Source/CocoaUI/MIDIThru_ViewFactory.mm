@@ -1,12 +1,12 @@
 // 
 // MIDIThru_ViewFactory.mm
 //
-// Copyright (c) 2020-2025 Larry M. Taylor
+// Copyright (c) 2020-2026 Larry M. Taylor
 //
 // This software is provided 'as-is', without any express or implied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software. Permission is granted to anyone to
-// use this software for any purpose, including commercial applications, and to
+// use this software for any purpose, including commercial applications, and
 // to alter it and redistribute it freely, subject to 
 // the following restrictions:
 //

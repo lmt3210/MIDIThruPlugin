@@ -14,4 +14,5 @@ xcodebuild -project MIDIThru.xcodeproj clean 2>&1 | tee -a make.log
 xcodebuild -project MIDIThru.xcodeproj \
     -scheme "MIDIThru" build 2>&1 | tee -a make.log
 cp -a ${PRODUCTS_DIR} ./MIDIThru.xcarchive
+rm -rf /Users/Larry/Library/Developer/Xcode/DerivedData/MIDIThru*
 

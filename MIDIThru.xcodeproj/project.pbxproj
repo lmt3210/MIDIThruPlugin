@@ -9,6 +9,22 @@
 /* Begin PBXBuildFile section */
 		2BF526791C4EF8F000F7FFCB /* CAHostTimeBase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2BF526761C4EF8F000F7FFCB /* CAHostTimeBase.cpp */; };
 		2BF5267B1C4EF8F000F7FFCB /* CAHostTimeBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 2BF526771C4EF8F000F7FFCB /* CAHostTimeBase.h */; };
+		465C82F230C59DB700F3B243 /* AUInstrumentBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C82E830C59DB700F3B243 /* AUInstrumentBase.h */; };
+		465C82F330C59DB700F3B243 /* SynthElement.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C82EB30C59DB700F3B243 /* SynthElement.h */; };
+		465C82F430C59DB700F3B243 /* SynthEvent.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C82ED30C59DB700F3B243 /* SynthEvent.h */; };
+		465C82F530C59DB700F3B243 /* MIDIControlHandler.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C82EA30C59DB700F3B243 /* MIDIControlHandler.h */; };
+		465C82F630C59DB700F3B243 /* SynthNote.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C82EE30C59DB700F3B243 /* SynthNote.h */; };
+		465C82F730C59DB700F3B243 /* SynthNoteList.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C82F030C59DB700F3B243 /* SynthNoteList.h */; };
+		465C82F830C59DB700F3B243 /* SynthNoteList.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 465C82F130C59DB700F3B243 /* SynthNoteList.cpp */; };
+		465C82F930C59DB700F3B243 /* AUInstrumentBase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 465C82E930C59DB700F3B243 /* AUInstrumentBase.cpp */; };
+		465C82FA30C59DB700F3B243 /* SynthElement.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 465C82EC30C59DB700F3B243 /* SynthElement.cpp */; };
+		465C82FB30C59DB700F3B243 /* SynthNote.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 465C82EF30C59DB700F3B243 /* SynthNote.cpp */; };
+		465C82FE30C59DF900F3B243 /* MusicDeviceBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C82FC30C59DF900F3B243 /* MusicDeviceBase.h */; };
+		465C82FF30C59DF900F3B243 /* MusicDeviceBase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 465C82FD30C59DF900F3B243 /* MusicDeviceBase.cpp */; };
+		465C830130C59E3C00F3B243 /* AUMIDIDefs.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C830030C59E3C00F3B243 /* AUMIDIDefs.h */; };
+		465C830630C5A19900F3B243 /* Shared.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C830530C5A19900F3B243 /* Shared.h */; };
+		465C830930C704EE00F3B243 /* ViewerEvent.h in Headers */ = {isa = PBXBuildFile; fileRef = 465C830730C704EE00F3B243 /* ViewerEvent.h */; };
+		465C830A30C704EE00F3B243 /* ViewerEvent.mm in Sources */ = {isa = PBXBuildFile; fileRef = 465C830830C704EE00F3B243 /* ViewerEvent.mm */; };
 		467890312E65AEDB00CD88D5 /* Help.html in Resources */ = {isa = PBXBuildFile; fileRef = 4678902F2E65AEDB00CD88D5 /* Help.html */; };
 		467890322E65AEDB00CD88D5 /* ThreeLines.png in Resources */ = {isa = PBXBuildFile; fileRef = 467890302E65AEDB00CD88D5 /* ThreeLines.png */; };
 		467890332E65AEDB00CD88D5 /* Credits.html in Resources */ = {isa = PBXBuildFile; fileRef = 4678902E2E65AEDB00CD88D5 /* Credits.html */; };
@@ -18,11 +34,7 @@
 		467948432D9C0661006A2540 /* LTLog.h in Headers */ = {isa = PBXBuildFile; fileRef = 467948422D9C0661006A2540 /* LTLog.h */; };
 		46D4A23E2E50ADAA00025A5E /* MIDIThru.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 46D4A23C2E50ADAA00025A5E /* MIDIThru.cpp */; };
 		46D4A2402E50ADAA00025A5E /* MIDIThru.h in Headers */ = {isa = PBXBuildFile; fileRef = 46D4A23B2E50ADAA00025A5E /* MIDIThru.h */; };
-		46D4A2432E50AE3600025A5E /* AUMIDIEffectBase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 46D4A2422E50AE3600025A5E /* AUMIDIEffectBase.cpp */; };
-		46D4A2442E50AE3600025A5E /* AUMIDIEffectBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 46D4A2412E50AE3600025A5E /* AUMIDIEffectBase.h */; };
 		46D4A2462E50AE6F00025A5E /* AUSilentTimeout.h in Headers */ = {isa = PBXBuildFile; fileRef = 46D4A2452E50AE6F00025A5E /* AUSilentTimeout.h */; };
-		46D4A2492E51284600025A5E /* AUEffectBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 46D4A2472E51284600025A5E /* AUEffectBase.h */; };
-		46D4A24A2E51284600025A5E /* AUEffectBase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 46D4A2482E51284600025A5E /* AUEffectBase.cpp */; };
 		46D4A24F2E5129C500025A5E /* AudioUnit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 46D4A24E2E5129C500025A5E /* AudioUnit.framework */; };
 		46D4A2502E512B3000025A5E /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 46F82DC82D762E2F00718BF8 /* Cocoa.framework */; };
 		46DCC57A2D7A5882001786B3 /* LTMidi.h in Headers */ = {isa = PBXBuildFile; fileRef = 46F82DE72D77881300718BF8 /* LTMidi.h */; };
@@ -123,6 +135,22 @@
 		304FE91212C2B3C600DCE7DF /* AUPlugInDispatch.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AUPlugInDispatch.cpp; sourceTree = "<group>"; };
 		304FE91312C2B3C600DCE7DF /* AUPlugInDispatch.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AUPlugInDispatch.h; sourceTree = "<group>"; };
 		4615C2662D8DB91800F321BD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		465C82E830C59DB700F3B243 /* AUInstrumentBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AUInstrumentBase.h; sourceTree = "<group>"; };
+		465C82E930C59DB700F3B243 /* AUInstrumentBase.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AUInstrumentBase.cpp; sourceTree = "<group>"; };
+		465C82EA30C59DB700F3B243 /* MIDIControlHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MIDIControlHandler.h; sourceTree = "<group>"; };
+		465C82EB30C59DB700F3B243 /* SynthElement.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SynthElement.h; sourceTree = "<group>"; };
+		465C82EC30C59DB700F3B243 /* SynthElement.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SynthElement.cpp; sourceTree = "<group>"; };
+		465C82ED30C59DB700F3B243 /* SynthEvent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SynthEvent.h; sourceTree = "<group>"; };
+		465C82EE30C59DB700F3B243 /* SynthNote.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SynthNote.h; sourceTree = "<group>"; };
+		465C82EF30C59DB700F3B243 /* SynthNote.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SynthNote.cpp; sourceTree = "<group>"; };
+		465C82F030C59DB700F3B243 /* SynthNoteList.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SynthNoteList.h; sourceTree = "<group>"; };
+		465C82F130C59DB700F3B243 /* SynthNoteList.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SynthNoteList.cpp; sourceTree = "<group>"; };
+		465C82FC30C59DF900F3B243 /* MusicDeviceBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MusicDeviceBase.h; sourceTree = "<group>"; };
+		465C82FD30C59DF900F3B243 /* MusicDeviceBase.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MusicDeviceBase.cpp; sourceTree = "<group>"; };
+		465C830030C59E3C00F3B243 /* AUMIDIDefs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AUMIDIDefs.h; sourceTree = "<group>"; };
+		465C830530C5A19900F3B243 /* Shared.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Shared.h; sourceTree = "<group>"; };
+		465C830730C704EE00F3B243 /* ViewerEvent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewerEvent.h; sourceTree = "<group>"; };
+		465C830830C704EE00F3B243 /* ViewerEvent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ViewerEvent.mm; sourceTree = "<group>"; };
 		4678902E2E65AEDB00CD88D5 /* Credits.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = Credits.html; sourceTree = "<group>"; };
 		4678902F2E65AEDB00CD88D5 /* Help.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = Help.html; sourceTree = "<group>"; };
 		467890302E65AEDB00CD88D5 /* ThreeLines.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ThreeLines.png; sourceTree = "<group>"; };
@@ -131,11 +159,7 @@
 		46D4A23B2E50ADAA00025A5E /* MIDIThru.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MIDIThru.h; sourceTree = "<group>"; };
 		46D4A23C2E50ADAA00025A5E /* MIDIThru.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MIDIThru.cpp; sourceTree = "<group>"; };
 		46D4A23D2E50ADAA00025A5E /* MIDIThru.exp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.exports; path = MIDIThru.exp; sourceTree = "<group>"; };
-		46D4A2412E50AE3600025A5E /* AUMIDIEffectBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AUMIDIEffectBase.h; sourceTree = "<group>"; };
-		46D4A2422E50AE3600025A5E /* AUMIDIEffectBase.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AUMIDIEffectBase.cpp; sourceTree = "<group>"; };
 		46D4A2452E50AE6F00025A5E /* AUSilentTimeout.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AUSilentTimeout.h; sourceTree = "<group>"; };
-		46D4A2472E51284600025A5E /* AUEffectBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AUEffectBase.h; sourceTree = "<group>"; };
-		46D4A2482E51284600025A5E /* AUEffectBase.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AUEffectBase.cpp; sourceTree = "<group>"; };
 		46D4A24E2E5129C500025A5E /* AudioUnit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioUnit.framework; path = System/Library/Frameworks/AudioUnit.framework; sourceTree = SDKROOT; };
 		46E5CF902BD9230F00ED8584 /* CADebugMacros.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = CADebugMacros.cpp; sourceTree = "<group>"; };
 		46E5CF912BD9230F00ED8584 /* CADebugMacros.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CADebugMacros.h; sourceTree = "<group>"; };
@@ -270,6 +294,7 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				465C830430C5A13C00F3B243 /* Shared */,
 				46B4F5FE2D761AAB0010788E /* AUSource */,
 				46F82DAE2D76283900718BF8 /* CocoaUI */,
 				46F82DE52D7787DC00718BF8 /* Common */,
@@ -297,6 +322,15 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		465C830430C5A13C00F3B243 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				465C830530C5A19900F3B243 /* Shared.h */,
+			);
+			name = Shared;
+			path = Source/Shared;
+			sourceTree = "<group>";
+		};
 		46B4F5FE2D761AAB0010788E /* AUSource */ = {
 			isa = PBXGroup;
 			children = (
@@ -315,6 +349,8 @@
 				46F82DBB2D762AE800718BF8 /* MIDIThru_ViewFactory.mm */,
 				46F82DB82D762AE800718BF8 /* MIDIThru_UIView.h */,
 				46F82DB92D762AE800718BF8 /* MIDIThru_UIView.mm */,
+				465C830730C704EE00F3B243 /* ViewerEvent.h */,
+				465C830830C704EE00F3B243 /* ViewerEvent.mm */,
 				46F82DBF2D762CEE00718BF8 /* CocoaView.xib */,
 			);
 			name = CocoaUI;
@@ -365,12 +401,10 @@
 		929E1C11066E29DE00218B60 /* OtherBases */ = {
 			isa = PBXGroup;
 			children = (
-				46D4A2472E51284600025A5E /* AUEffectBase.h */,
-				46D4A2482E51284600025A5E /* AUEffectBase.cpp */,
-				46D4A2412E50AE3600025A5E /* AUMIDIEffectBase.h */,
-				46D4A2422E50AE3600025A5E /* AUMIDIEffectBase.cpp */,
 				929E1C17066E29DE00218B60 /* AUMIDIBase.h */,
 				929E1C16066E29DE00218B60 /* AUMIDIBase.cpp */,
+				465C82FC30C59DF900F3B243 /* MusicDeviceBase.h */,
+				465C82FD30C59DF900F3B243 /* MusicDeviceBase.cpp */,
 			);
 			path = OtherBases;
 			sourceTree = "<group>";
@@ -378,6 +412,7 @@
 		929E1C1E066E29DE00218B60 /* Utility */ = {
 			isa = PBXGroup;
 			children = (
+				465C830030C59E3C00F3B243 /* AUMIDIDefs.h */,
 				46D4A2452E50AE6F00025A5E /* AUSilentTimeout.h */,
 				A903054F0D9B38B30041311E /* AUBaseHelper.cpp */,
 				A90305500D9B38B30041311E /* AUBaseHelper.h */,
@@ -434,6 +469,16 @@
 		A919E568088DCBC0008B8742 /* AUInstrumentBase */ = {
 			isa = PBXGroup;
 			children = (
+				465C82E830C59DB700F3B243 /* AUInstrumentBase.h */,
+				465C82E930C59DB700F3B243 /* AUInstrumentBase.cpp */,
+				465C82EA30C59DB700F3B243 /* MIDIControlHandler.h */,
+				465C82EB30C59DB700F3B243 /* SynthElement.h */,
+				465C82EC30C59DB700F3B243 /* SynthElement.cpp */,
+				465C82ED30C59DB700F3B243 /* SynthEvent.h */,
+				465C82EE30C59DB700F3B243 /* SynthNote.h */,
+				465C82EF30C59DB700F3B243 /* SynthNote.cpp */,
+				465C82F030C59DB700F3B243 /* SynthNoteList.h */,
+				465C82F130C59DB700F3B243 /* SynthNoteList.cpp */,
 				9208748C081F0B79008E9964 /* LockFreeFIFO.h */,
 			);
 			path = AUInstrumentBase;
@@ -447,6 +492,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				467948432D9C0661006A2540 /* LTLog.h in Headers */,
+				465C830930C704EE00F3B243 /* ViewerEvent.h in Headers */,
 				4678903A2E679D6B00CD88D5 /* LTCAConstants.h in Headers */,
 				46F82DE82D77881300718BF8 /* LTMidi.h in Headers */,
 				46F82DCE2D7647F700718BF8 /* MIDIThru_UIView.h in Headers */,
@@ -461,15 +507,17 @@
 				46D4A2462E50AE6F00025A5E /* AUSilentTimeout.h in Headers */,
 				46E5D04D2BD923BF00ED8584 /* CAThreadSafeList.h in Headers */,
 				2BF5267B1C4EF8F000F7FFCB /* CAHostTimeBase.h in Headers */,
-				46D4A2492E51284600025A5E /* AUEffectBase.h in Headers */,
 				46E5CF9E2BD9239400ED8584 /* CAXException.h in Headers */,
 				4CC305640BD6DEBC008E97BD /* AUBase.h in Headers */,
+				465C830630C5A19900F3B243 /* Shared.h in Headers */,
 				4CC305660BD6DEBC008E97BD /* AUInputElement.h in Headers */,
 				46E5D0592BD923BF00ED8584 /* CALogMacros.h in Headers */,
 				46E5D0932BD923BF00ED8584 /* CAAtomic.h in Headers */,
 				4CC305670BD6DEBC008E97BD /* AUOutputElement.h in Headers */,
+				465C830130C59E3C00F3B243 /* AUMIDIDefs.h in Headers */,
 				46E5D0AD2BD923BF00ED8584 /* CAMutex.h in Headers */,
 				4CC305680BD6DEBC008E97BD /* AUScopeElement.h in Headers */,
+				465C82FE30C59DF900F3B243 /* MusicDeviceBase.h in Headers */,
 				4CC305690BD6DEBC008E97BD /* ComponentBase.h in Headers */,
 				467890392E679D6B00CD88D5 /* LTCAConstants.h in Headers */,
 				4CC3056A0BD6DEBC008E97BD /* AUMIDIBase.h in Headers */,
@@ -481,7 +529,6 @@
 				46E5D0872BD923BF00ED8584 /* CAAutoDisposer.h in Headers */,
 				46E5D05D2BD923BF00ED8584 /* CAReferenceCounted.h in Headers */,
 				46E5CF982BD9237B00ED8584 /* CAException.h in Headers */,
-				46D4A2442E50AE3600025A5E /* AUMIDIEffectBase.h in Headers */,
 				46E5D09B2BD923BF00ED8584 /* CAAtomicStack.h in Headers */,
 				4CC305730BD6DEBC008E97BD /* CAAudioChannelLayout.h in Headers */,
 				4CC305740BD6DEBC008E97BD /* CAStreamBasicDescription.h in Headers */,
@@ -489,6 +536,12 @@
 				46E5D0B32BD923BF00ED8584 /* CAMath.h in Headers */,
 				4CC305750BD6DEBC008E97BD /* CAVectorUnit.h in Headers */,
 				4CC305760BD6DEBC008E97BD /* CAVectorUnitTypes.h in Headers */,
+				465C82F230C59DB700F3B243 /* AUInstrumentBase.h in Headers */,
+				465C82F330C59DB700F3B243 /* SynthElement.h in Headers */,
+				465C82F430C59DB700F3B243 /* SynthEvent.h in Headers */,
+				465C82F530C59DB700F3B243 /* MIDIControlHandler.h in Headers */,
+				465C82F630C59DB700F3B243 /* SynthNote.h in Headers */,
+				465C82F730C59DB700F3B243 /* SynthNoteList.h in Headers */,
 				4678903B2E69DB4900CD88D5 /* LTLog.h in Headers */,
 				46E5CF952BD9230F00ED8584 /* CADebugMacros.h in Headers */,
 				4CC305770BD6DEBC008E97BD /* CAAUMIDIMap.h in Headers */,
@@ -604,6 +657,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				46F82DBC2D762AE800718BF8 /* MIDIThru_ViewFactory.mm in Sources */,
+				465C830A30C704EE00F3B243 /* ViewerEvent.mm in Sources */,
 				46F82DBE2D762AE800718BF8 /* MIDIThru_UIView.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -616,14 +670,17 @@
 				4CC305800BD6DEBC008E97BD /* AUInputElement.cpp in Sources */,
 				4CC305810BD6DEBC008E97BD /* AUOutputElement.cpp in Sources */,
 				4CC305820BD6DEBC008E97BD /* AUScopeElement.cpp in Sources */,
+				465C82FF30C59DF900F3B243 /* MusicDeviceBase.cpp in Sources */,
 				4CC305830BD6DEBC008E97BD /* ComponentBase.cpp in Sources */,
 				4CC305840BD6DEBC008E97BD /* AUMIDIBase.cpp in Sources */,
-				46D4A24A2E51284600025A5E /* AUEffectBase.cpp in Sources */,
 				4CC305860BD6DEBC008E97BD /* AUBuffer.cpp in Sources */,
-				46D4A2432E50AE3600025A5E /* AUMIDIEffectBase.cpp in Sources */,
 				46E5D0452BD923BF00ED8584 /* CADebugger.cpp in Sources */,
 				46E5CF9C2BD9239400ED8584 /* CAXException.cpp in Sources */,
 				46E5CF932BD9230F00ED8584 /* CADebugMacros.cpp in Sources */,
+				465C82F830C59DB700F3B243 /* SynthNoteList.cpp in Sources */,
+				465C82F930C59DB700F3B243 /* AUInstrumentBase.cpp in Sources */,
+				465C82FA30C59DB700F3B243 /* SynthElement.cpp in Sources */,
+				465C82FB30C59DB700F3B243 /* SynthNote.cpp in Sources */,
 				4CC3058B0BD6DEBC008E97BD /* CAAudioChannelLayout.cpp in Sources */,
 				46E5D00F2BD923BE00ED8584 /* CAMutex.cpp in Sources */,
 				4CC3058C0BD6DEBC008E97BD /* CAStreamBasicDescription.cpp in Sources */,
@@ -773,7 +830,7 @@
 				INSTALL_PATH = Products;
 				LIBRARY_STYLE = BUNDLE;
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_CFLAGS = "";
 				OTHER_CODE_SIGN_FLAGS = "--verbose";

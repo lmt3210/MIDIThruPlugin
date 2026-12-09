@@ -1,12 +1,12 @@
 // 
 // MIDIThru_UIView.h 
 //
-// Copyright (c) 2020-2025 Larry M. Taylor
+// Copyright (c) 2020-2026 Larry M. Taylor
 //
 // This software is provided 'as-is', without any express or implied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software. Permission is granted to anyone to
-// use this software for any purpose, including commercial applications, and to
+// use this software for any purpose, including commercial applications, and
 // to alter it and redistribute it freely, subject to 
 // the following restrictions:
 //
@@ -24,18 +24,30 @@
 #import <AudioUnit/AudioUnit.h>
 #import <AudioToolbox/AudioToolbox.h>
 
+#import "Shared.h"
 #import "LTLog.h"
+#import "ViewerEvent.h"
 #import "LTMidi.h"
 
-#define kMaximumEvents (1024 * 100)
-#define kAudioUnitCustomPropertyUICB 64056
 
-struct LTMIDIControl
+#define kMaximumEvents (1024 * 100)
+
+const Float32 kMIDIThruXIBWidth = 680.0;
+const Float32 kMIDIThruXIBHeight = 350.0;
+
+struct LTMonitorEvent
+{
+    MIDITimeStamp timeStamp;
+    UInt16 length;
+    Byte data[256];
+};
+
+struct LTMIDIControlThru
 {
     int recordEnable;
     int readIndex;
     int writeIndex;
-    struct LTMidiEvent recordData[kMaximumEvents];
+    struct LTMonitorEvent recordData[kMaximumEvents];
 };
 
 // Note: It is important to rename ALL UI classes when using
@@ -51,19 +63,18 @@ struct LTMIDIControl
 // starting your class name with an underscore as these 
 // names are reserved for Apple.
 
-@interface MIDIThru_UIView : NSView
+@interface MIDIThru_UIView :
+    NSView <NSTableViewDataSource, NSTableViewDelegate>
 {
-    // Main window and activity light
+    // Main window
     NSView *mView;
     bool mWindowSet;
     NSColor *mBackground;
-    NSBezierPath *mActivityIndicator;
-    NSColor *mIndicatorColor;
-    bool mActivity;
-    bool mLightOn;
-    int mLightOnCount;
-    int mLightOffCount;
 
+    // Table
+    NSTableView *mTableView;
+    NSScrollView *mScrollView;
+    
     // Menus
     NSMenu *mContextMenu;
     
@@ -73,7 +84,7 @@ struct LTMIDIControl
 
     // Other members
     AudioUnit mAU;
-    struct LTMIDIControl mMIDIControl;
+    struct LTMIDIControlThru mMIDIControl;
     NSTimer *mMonitorTimer;
     
     // Logging

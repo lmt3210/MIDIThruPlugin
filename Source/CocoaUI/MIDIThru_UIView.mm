@@ -1,12 +1,12 @@
 // 
 // MIDIThru_UIView.mm
 //
-// Copyright (c) 2020-2025 Larry M. Taylor
+// Copyright (c) 2020-2026 Larry M. Taylor
 //
 // This software is provided 'as-is', without any express or implied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software. Permission is granted to anyone to
-// use this software for any purpose, including commercial applications, and to
+// use this software for any purpose, including commercial applications, and
 // to alter it and redistribute it freely, subject to 
 // the following restrictions:
 //
@@ -27,12 +27,13 @@
 #import "MIDIThru_UIView.h"
 #import "MIDIThru_ViewFactory.h"
 
+// #define LT_AU_DEBUG
 
 // This callback happens on a separate, high-priority thread
 OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
                      UInt32 midiOutNum, const struct MIDIPacketList *inPktList)
 {
-    struct LTMIDIControl *mc = (struct LTMIDIControl *)userData;
+    struct LTMIDIControlThru *mc = (struct LTMIDIControlThru *)userData;
     MIDIPacket *inPacket = (MIDIPacket *)inPktList->packet;
     
     for (int i = 0; i < inPktList->numPackets; i++)
@@ -43,8 +44,8 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
         {
             Byte status = inPacket->data[0];
             Byte message = status & 0xF0;
-            Byte data1 = 0;
-            Byte data2 = 0;
+            Byte data1 = inPacket->data[j + 1];
+            Byte data2 = inPacket->data[j + 2];
             UInt16 eventLength = inPacketLength;
             BOOL saveEvent = false;
             
@@ -55,23 +56,25 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
                     saveEvent = true;
                     break;
                 case MIDI_NOTE_ON:
-                    data1 = inPacket->data[j + 1];
-                    data2 = inPacket->data[j + 2];
                     eventLength = 3;
                     saveEvent = true;
                     break;
                 case MIDI_AFTER_TOUCH:
                 case MIDI_PITCH_WHEEL:
                     eventLength = 3;
+                    saveEvent = true;
                     break;
                 case MIDI_CONTROL_CHANGE:
                     eventLength = 3;
+                    saveEvent = true;
                     break;
                 case MIDI_SET_PROGRAM:
                     eventLength = 2;
+                    saveEvent = true;
                     break;
                 case MIDI_SET_PRESSURE:
                     eventLength = 2;
+                    saveEvent = true;
                     break;
                 case MIDI_SYSTEM_MSG:
 
@@ -129,8 +132,22 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
 
 @implementation MIDIThru_UIView
 
+@synthesize mEvents;
+
 -(void)awakeFromNib
 {
+    mLog = os_log_create("com.larrymtaylor.au.MIDIThru", "View");
+    
+#ifdef LT_AU_DEBUG
+    LTLog(mLog, LTLOG_NO_FILE, OS_LOG_TYPE_INFO,
+          @"MIDIThru: awakeFromNib");
+#endif
+    
+    // Initialize variables
+    mEvents = [[NSMutableArray alloc] init];
+    mAU = nil;
+    mView = nil;
+
     // Setup background
     mBackground = [NSColor colorWithSRGBRed:(61.0 / 255.0) green:(39.0 / 255.0)
                    blue:(93.0 / 255.0) alpha:1.0];
@@ -140,8 +157,6 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
 {
     [mBackground set];
     NSRectFill(dirtyRect);
-    [mIndicatorColor setFill];
-    [mActivityIndicator fill];
 
     // Draw all other controls after filling the background
     [super drawRect:dirtyRect];
@@ -149,6 +164,10 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
 
 - (void)dealloc
 {
+#ifdef LT_AU_DEBUG
+    LTLog(mLog, LTLOG_NO_FILE, OS_LOG_TYPE_INFO, @"MIDIThru: dealloc");
+#endif
+    
     mMIDIControl.recordEnable = 0;
     
     // Stop timer
@@ -162,10 +181,12 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
 // Public functions
 - (void)setAU:(AudioUnit)inAU withView:(NSView *)view
 {
-    mLog = os_log_create("com.larrymtaylor.au.MIDIThru", "View");
-    
     mAU = inAU;
     mView = view;
+    
+    LTLog(mLog, LTLOG_NO_FILE, OS_LOG_TYPE_INFO,
+          @"MIDIThru setAU, mAU = 0x%016x", mAU);
+
     mWindowSet = false;
     
     // Monitor timer
@@ -199,23 +220,23 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
 
 - (void)setupWindow
 {
-    // Create indicator
-    NSRect mainFrame = [mView frame];
-    NSRect bounds = NSMakeRect((mainFrame.size.width / 2) - 25,
-                               (mainFrame.size.height / 2) - 25, 50, 50);
-    mActivityIndicator = [NSBezierPath bezierPath];
-    [mActivityIndicator appendBezierPathWithOvalInRect:bounds];
-    mIndicatorColor = [NSColor clearColor];
-    mActivity = false;
-    mLightOn = false;
-    mLightOnCount = 0;
-    mLightOffCount = 5;
-    
     // Setup main window
     [[mView window] setStyleMask:(NSWindowStyleMaskTitled)];
-    [[mView window] setMinSize:NSMakeSize(305, 210)];  // w, h
-    [[mView window] setMaxSize:NSMakeSize(FLT_MAX, FLT_MAX)];
+    [[mView window] setMinSize:NSMakeSize(kMIDIThruXIBWidth,
+                                          kMIDIThruXIBHeight)];  // w, h
+    [[mView window] setMaxSize:NSMakeSize(kMIDIThruXIBWidth,
+                                          kMIDIThruXIBHeight)];
     [[mView window] setReleasedWhenClosed:NO];
+    NSButton *minimizeButton =
+    [[mView window] standardWindowButton:NSWindowMiniaturizeButton];
+    [minimizeButton setHidden:YES];
+    NSButton *maximizeButton =
+    [[mView window] standardWindowButton:NSWindowZoomButton];
+    [maximizeButton setHidden:YES];
+    NSButton *closeButton =
+    [[mView window] standardWindowButton:NSWindowCloseButton];
+    [closeButton setHidden:YES];
+    
     NSButton *menuButton = [NSButton buttonWithTitle:@"" target:self
                             action:@selector(menuButton:)];
     [menuButton setButtonType:NSButtonTypeMomentaryPushIn];
@@ -238,9 +259,124 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
     [mContextMenu addItem:item1];
     [mContextMenu addItem:[NSMenuItem separatorItem]];
     [mContextMenu addItem:item2];
+    [mView addSubview:menuButton];
+    
+    // Create a table view and a scroll view
+    mScrollView =
+        [[NSScrollView alloc] initWithFrame:NSMakeRect(0, 0, 730, 325)];
+    [mScrollView setHasVerticalScroller:YES];
+    mTableView =
+        [[NSTableView alloc] initWithFrame:NSMakeRect(0, 0, 715, 325)];
+    
+    // Create columns for our table
+    NSTableColumn *column2 =
+        [[NSTableColumn alloc] initWithIdentifier:@"channel"];
+    NSTableColumn *column3 =
+        [[NSTableColumn alloc] initWithIdentifier:@"status"];
+    NSTableColumn *column4 =
+        [[NSTableColumn alloc] initWithIdentifier:@"data1"];
+    NSTableColumn *column5 =
+        [[NSTableColumn alloc] initWithIdentifier:@"data2"];
+    NSTableColumn *column6 =
+        [[NSTableColumn alloc] initWithIdentifier:@"hex"];
+    [column2 setWidth:51];
+    [column3 setWidth:135];
+    [column4 setWidth:183];
+    [column5 setWidth:55];
+    [column6 setWidth:135];
+    [column2 setTitle:@"Channel"];
+    [column3 setTitle:@"Event"];
+    [column4 setTitle:@"Data 1"];
+    [column5 setTitle:@"Data 2"];
+    [column6 setTitle:@"Hex"];
 
-    NSArray *array = [NSArray arrayWithObjects:menuButton, nil];
-    [mView setSubviews:array];
+    // Add columns to the table view.
+    [mTableView addTableColumn:column2];
+    [mTableView addTableColumn:column3];
+    [mTableView addTableColumn:column4];
+    [mTableView addTableColumn:column5];
+    [mTableView addTableColumn:column6];
+    
+    [mScrollView setDocumentView:mTableView];
+    [mTableView setDelegate:self];
+    [mTableView setDataSource:self];
+    NSRect frame = [mView frame];
+    frame.origin.x = 15;
+    frame.origin.y = 50;
+    frame.size.height -= 65;
+    frame.size.width -= 30;
+    [mScrollView setFrame:frame];
+    [mView addSubview:mScrollView];
+}
+
+- (NSView *)tableView:(NSTableView *)tableView
+   viewForTableColumn:(NSTableColumn *)tableColumn
+                  row:(NSInteger)row
+{
+    LTViewerEvent *eventData = [mEvents objectAtIndex:row];
+    NSString *text = @"";
+    NSTextField *cellView =
+        [tableView makeViewWithIdentifier:tableColumn.identifier owner:self];
+
+    // There is no existing cell to reuse so create a new one
+    if (cellView == nil)
+    {
+        // Create the new cell
+        cellView = [[NSTextField alloc] init];
+     
+        // The identifier of the cell is set.
+        // This allows the cell to be reused.
+        [cellView setIdentifier:tableColumn.identifier];
+    }
+    
+    // Result is now guaranteed to be valid, either as a reused cell
+    // or as a new cell
+    [cellView setBezeled:false];
+    
+    if ([tableColumn.identifier isEqualToString:@"channel"] == YES)
+    {
+        (eventData.channel == nil) ? (text = @"") :
+            (text = eventData.channel);
+    }
+    else if ([tableColumn.identifier isEqualToString:@"status"] == YES)
+    {
+        (eventData.status == nil) ? (text = @"") :
+            (text = eventData.status);
+    }
+    else if ([tableColumn.identifier isEqualToString:@"data1"] == YES)
+    {
+        (eventData.data1 == nil) ? (text = @"") : (text = eventData.data1);
+    }
+    else if ([tableColumn.identifier isEqualToString:@"data2"] == YES)
+    {
+        (eventData.data2 == nil) ? (text = @"") : (text = eventData.data2);
+    }
+    else if ([tableColumn.identifier isEqualToString:@"length"] == YES)
+    {
+        (eventData.length == nil) ? (text = @"") : (text = eventData.length);
+    }
+    else if ([tableColumn.identifier isEqualToString:@"hex"] == YES)
+    {
+        (eventData.hex == nil) ? (text = @"") : (text = eventData.hex);
+    }
+
+    [cellView setStringValue:text];
+
+    return cellView;
+}
+
+- (void)tableViewSelectionDidChange:(NSNotification *)aNotification
+{
+}
+
+- (NSInteger)numberOfRowsInTableView:(NSTableView *)tableView
+{
+    return [mEvents count];
+}
+
+- (BOOL)tableView:(NSTableView *)tableView shouldSelectRow:(NSInteger)row
+{
+    return false;
 }
 
 - (void)menuButton:(id)sender
@@ -380,7 +516,14 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
 
     while (mMIDIControl.readIndex != mMIDIControl.writeIndex)
     {
-        mActivity = true;
+        struct LTMonitorEvent monEvent =
+            mMIDIControl.recordData[mMIDIControl.readIndex];
+        LTViewerEvent *event = [[LTViewerEvent alloc]
+                                initWithEvent:monEvent];
+        [mEvents addObject:event];
+        [mTableView reloadData];
+        [[mScrollView documentView] scrollToEndOfDocument:nil];
+        
         mMIDIControl.readIndex++;
         
         if (mMIDIControl.readIndex == kMaximumEvents)
@@ -388,22 +531,6 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
             mMIDIControl.readIndex = 0;
         }
     }
-    
-    if ((mActivity == true) && (mLightOn == false) && (++mLightOffCount > 5))
-    {
-        mLightOn = true;
-        mActivity = false;
-        mLightOnCount = 0;
-        mLightOffCount = 0;
-        mIndicatorColor = [NSColor redColor];
-    }
-    else if ((mLightOn == true) && (++mLightOnCount > 5))
-    {
-        mLightOn = false;
-        mIndicatorColor = [NSColor clearColor];
-    }
-    
-    [mView display];
 }
 
 @end
