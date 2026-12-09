@@ -6,7 +6,7 @@
 
 MIDIThru is an audio unit that passes most MIDI data through unchanged. 
 System messages (Sysem Exclusive, Sequencer Start, Sequencer Stop, etc.) 
-are not passed through. A simple red dot indicates the presence of data.
+are not passed through.
 
 ## Dependencies
 
