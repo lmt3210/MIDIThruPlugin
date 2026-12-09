@@ -142,7 +142,7 @@ OSStatus MIDIThru::GetPropertyInfo(AudioUnitPropertyID inID,
 #ifdef LT_AU_DEBUG
     char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
     char str2[LT_AU_MESSAGE_LENGTH] = { 0 };
-    parameterIDToString(inID, str1);
+    propertyIDToString(inID, str1);
     statusToString(status, str2);
     
     os_log_with_type(mLog, OS_LOG_TYPE_INFO,
@@ -217,7 +217,7 @@ OSStatus MIDIThru::GetProperty(AudioUnitPropertyID inID,
 #ifdef LT_AU_DEBUG
     char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
     char str2[LT_AU_MESSAGE_LENGTH] = { 0 };
-    parameterIDToString(inID, str1);
+    propertyIDToString(inID, str1);
     statusToString(status, str2);
     os_log_with_type(mLog, OS_LOG_TYPE_INFO,
                     "MIDIThru::GetProperty ID = %{public}s, "
@@ -255,7 +255,7 @@ OSStatus MIDIThru::SetProperty(AudioUnitPropertyID inID,
 #ifdef LT_AU_DEBUG
     char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
     char str2[LT_AU_MESSAGE_LENGTH] = { 0 };
-    parameterIDToString(inID, str1);
+    propertyIDToString(inID, str1);
     statusToString(status, str2);
     os_log_with_type(mLog, OS_LOG_TYPE_INFO,
                     "MIDIThru::SetProperty ID = %{public}s, "
