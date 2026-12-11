@@ -23,10 +23,9 @@
 #ifndef __MIDIThru_h__
 #define __MIDIThru_h__
 
-#include "AUBase.h"
-#include "AUInstrumentBase.h"
 #include <CoreMIDI/CoreMIDI.h>
-// LMT #include "LockFreeFIFO.h"
+#include "AUMIDIEffectBase.h"
+#include "LockFreeFIFO.h"
 #include <os/log.h>
 
 #include "Shared.h"
@@ -34,20 +33,16 @@
 #define LT_NO_COCOA
 #include "LTLog.h"
 
-#define kMIDIThruVersion 0x010004
+#define kMIDIThruVersion 0x010005
 
 #define kMIDIPacketListSize 2048
 
-class MIDIThru : public AUMonotimbralInstrumentBase
+class MIDIThru : public AUMIDIEffectBase
 {
 public:
     MIDIThru(AudioUnit component);
     virtual ~MIDIThru();
-    virtual OSStatus Initialize();
-    virtual void Cleanup();
 
-    virtual AUElement *CreateElement(AudioUnitScope scope,
-                                     AudioUnitElement element);
     virtual OSStatus GetPropertyInfo(AudioUnitPropertyID inID,
                                      AudioUnitScope inScope,
                                      AudioUnitElement inElement,

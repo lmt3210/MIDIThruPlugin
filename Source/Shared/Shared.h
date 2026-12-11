@@ -25,7 +25,6 @@
 // Apple-defined standard properties
 enum
 {
-    kAudioUnitCustomPropertyInit = 64055,
     kAudioUnitCustomPropertyUICB = 64056
 };
 

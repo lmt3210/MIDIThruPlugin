@@ -24,10 +24,9 @@
 
 // #define LT_AU_DEBUG
 
-AUDIOCOMPONENT_ENTRY(AUMusicDeviceFactory, MIDIThru)
+AUDIOCOMPONENT_ENTRY(AUMIDIEffectFactory, MIDIThru)
 
-MIDIThru::MIDIThru(AudioUnit component) :
-    AUMonotimbralInstrumentBase(component, 0, 1),
+MIDIThru::MIDIThru(AudioUnit component) : AUMIDIEffectBase(component),
     mOutputPacketFIFO(LockFreeFIFO<MIDIPacket>(32))
 {
     mLog = os_log_create("com.larrymtaylor.au.MIDIThru", "AU");
@@ -47,64 +46,6 @@ MIDIThru::~MIDIThru()
 #ifdef LT_AU_DEBUG
     os_log_with_type(mLog, OS_LOG_TYPE_INFO, "MIDIThru::~MIDIThru");
 #endif
-}
-
-void MIDIThru::Cleanup()
-{
-#ifdef LT_AU_DEBUG
-    os_log_with_type(mLog, OS_LOG_TYPE_INFO, "MIDIThru::Cleanup");
-#endif
-}
-
-OSStatus MIDIThru::Initialize()
-{
-#ifdef LT_AU_DEBUG
-    os_log_with_type(mLog, OS_LOG_TYPE_INFO, "MIDIThru::Initialize");
-#endif
-
-    OSStatus result = AUMonotimbralInstrumentBase::Initialize();
-
-#ifdef LT_AU_DEBUG
-    if (result != noErr)
-    {
-        char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
-        statusToString(result, str1);
-        os_log_with_type(mLog, OS_LOG_TYPE_INFO,
-                         "MIDIThru: AUMonotimbralInstrumentBase::"
-                         "Initialize returned %{public}s", str1);
-    }
-#endif
-
-    return result;
-}
-
-AUElement *MIDIThru::CreateElement(AudioUnitScope scope,
-                                       AudioUnitElement element)
-{
-    switch (scope)
-    {
-        case kAudioUnitScope_Group:
-#ifdef LT_AU_DEBUG
-            os_log_with_type(mLog, OS_LOG_TYPE_INFO,
-                "MIDIThru::CreateElement kAudioUnitScope_Group");
-#endif
-            return new SynthGroupElement(this, element, new MidiControls);
-            break;
-        case kAudioUnitScope_Part:
-#ifdef LT_AU_DEBUG
-            os_log_with_type(mLog, OS_LOG_TYPE_INFO,
-                "MIDIThru::CreateElement kAudioUnitScope_Part");
-#endif
-            return new SynthPartElement(this, element);
-            break;
-        default:
-#ifdef LT_AU_DEBUG
-            os_log_with_type(mLog, OS_LOG_TYPE_INFO,
-                "MIDIThru::CreateElement default");
-#endif
-            return AUBase::CreateElement(scope, element);
-            break;
-    }
 }
 
 OSStatus MIDIThru::GetPropertyInfo(AudioUnitPropertyID inID,
@@ -295,8 +236,11 @@ OSStatus MIDIThru::HandleMidiEvent(UInt8 status, UInt8 channel,
 OSStatus MIDIThru::Render(AudioUnitRenderActionFlags &ioActionFlags,
     const AudioTimeStamp& inTimeStamp, UInt32 nFrames)
 {
-    // Audio buffers are zeroed in this Render call
-    AUInstrumentBase::Render(ioActionFlags, inTimeStamp, nFrames);
+    // Zero the audio buffers
+    AUOutputElement *outputBus = GetOutput(0);
+    outputBus->PrepareBuffer(nFrames);
+    AudioBufferList& outputBufList = outputBus->GetBufferList();
+    AUBufferList::ZeroBuffer(outputBufList);
     
     // Process the MIDI data
     Byte listBuffer[kMIDIPacketListSize];

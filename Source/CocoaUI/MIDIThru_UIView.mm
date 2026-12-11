@@ -281,9 +281,9 @@ OSStatus midiMonProc(void *userData, const AudioTimeStamp *timeStamp,
         [[NSTableColumn alloc] initWithIdentifier:@"hex"];
     [column2 setWidth:51];
     [column3 setWidth:135];
-    [column4 setWidth:183];
+    [column4 setWidth:173];
     [column5 setWidth:55];
-    [column6 setWidth:135];
+    [column6 setWidth:145];
     [column2 setTitle:@"Channel"];
     [column3 setTitle:@"Event"];
     [column4 setTitle:@"Data 1"];
